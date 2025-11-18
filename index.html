@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>投票処理中...</title>
+<style>
+    body {
+        font-family: sans-serif;
+        text-align: center;
+        margin-top: 80px;
+        font-size: 20px;
+    }
+</style>
+</head>
+<body>
+
+<div id="message">処理中です...</div>
+
+<script>
+// ★ ここに GAS で作ったAPIのURLを入れる
+const API_URL = "https://script.google.com/macros/s/AKfycbw39Dd738lbisYJyjsA6wdDyTWEl7YQ4jexpFF0vcWmI1WT2p-ADIvyXedUftZ-X9R4OA/exec";   // ←差し替え
+
+// URLパラメータから QR コードの ID を取得
+const params = new URLSearchParams(window.location.search);
+const voteId = params.get("id");
+
+// ID がなければエラー
+if (!voteId) {
+    document.getElementById("message").innerText = "無効なQRコードです。";
+} else {
+    // GAS に送信
+    fetch(API_URL + "?id=" + encodeURIComponent(voteId), {
+        method: "GET",
+        mode: "no-cors"
+    }).then(() => {
+        // 結果は見せない。「ありがとうございました」のみ
+        document.getElementById("message").innerText = "ご協力ありがとうございました!";
+    }).catch(err => {
+        document.getElementById("message").innerText = "エラーが発生しました。";
+    });
+}
+</script>
+
+</body>
+</html>
